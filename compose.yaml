@@ -1,0 +1,25 @@
+services:
+  app:
+    image: ${APP_IMAGE:-ghcr.io/linuxserver/readarr:develop-0.4.18.2805-ls157@sha256:baf471a7101b58f361ef960de91cd15f23bae82d0126df6a9edbeaf5c5aa4392}
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: UTC
+    volumes: [config:/config, data:/data]
+  runner:
+    build: .
+    command: sleep infinity
+    volumes: [config:/config, data:/data, exchange:/exchange]
+  extension:
+    build: .
+    profiles: [integration]
+    command: python reference.py
+    volumes: [exchange:/exchange]
+networks:
+  default:
+    internal: true
+volumes:
+  config:
+  data:
+  exchange:
+

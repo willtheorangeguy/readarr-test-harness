@@ -1,0 +1,4 @@
+APP="readarr"
+PORT=8787
+API="v1"
+VERSION="0.4.18.2805"
